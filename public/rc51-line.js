@@ -63,7 +63,10 @@
     // One first-party record and one analytics dispatch. Never add the two totals.
     try {
       fetch(site === 'camera' ? '/api/line-click/' : '/api/line-click', {
-        method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
+        method: 'POST', mode: 'same-origin',
+        // Only this protected RC53 branch needs the Vercel session on the same origin.
+        credentials: window.location?.origin === 'https://rubsuekongmuesong-git-codex-rc-c98f3e-amphons-projects-bb1ec3bf.vercel.app' ? 'same-origin' : 'omit',
+        redirect: 'error', referrerPolicy: 'no-referrer',
         keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params)
       }).catch(() => {});
     } catch { /* Navigation must work even without fetch. */ }
