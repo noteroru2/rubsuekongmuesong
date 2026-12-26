@@ -11,10 +11,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+# Original SEO baseline. RC44 updates the reviewed seller guide and template pins.
 BASE = '5953873c82ab6f250de063188c3945c69fe568d4'
 PAGE = 'https://รับซื้อกล้องมือสอง.com/รับซื้อกล้อง/ร้านรับซื้อกล้องเชียงร/'
 SEO = 'src/components/SEOHead.astro'
-BLOBS = {'package.json': '854b16533f1b312d04a6c99f52a7e6c52da86471',
+BLOBS = {'src/lib/moneyPages/provinces.ts': '7b4f5f21f489a060d02ede7f8a8e3a5ee68ae9c8',
+ 'src/components/SellerGuide.astro': 'c1fa36e21f376cd7abb83cf07d53088896980031',
+ 'src/components/money/ProvinceMoneyPage.astro': '3ea6b9317f8a09fcfdd31529048a79d776449ab0',
+ 'package.json': '854b16533f1b312d04a6c99f52a7e6c52da86471',
  'src/components/SEOHead.astro': '85380989a895cc520d721a9c17bd2720dde6aa35',
  'src/data/content/location-0112788194982c9ad3ae.json': '614203873ab8f8448d3776d02b9510f83b6fcfee',
  'src/data/routes-manifest.json': 'c68c1507f03f0f23cea2b2171ee09b235699322c',
