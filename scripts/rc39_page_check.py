@@ -23,7 +23,7 @@ BLOBS = {'src/lib/moneyPages/provinces.ts': '7b4f5f21f489a060d02ede7f8a8e3a5ee68
  'src/data/content/location-0112788194982c9ad3ae.json': '614203873ab8f8448d3776d02b9510f83b6fcfee',
  'src/data/routes-manifest.json': 'c68c1507f03f0f23cea2b2171ee09b235699322c',
  'src/lib/indexPolicy.js': '56aef3a367e76ec231d6fd08aef54f2e02e6e388',
- 'src/lib/legacyOwnership.js': '177c5a08c76cd40a207c8a18d3ea6b7092404de9',
+ 'src/lib/legacyOwnership.js': 'bbe26ec875f4dd66c7137cf955e8f79008e8462e',
  'src/pages/[...path].astro': 'dbac70854d284e789bc2e2e509d7704c50c4b6bd'}
 
 
