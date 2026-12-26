@@ -1,0 +1,48 @@
+<details class="seller-guide">
+  <summary>ขายกล้องพร้อมเลนส์ ควรส่งรูปไหนก่อน</summary>
+  <p>ถ่ายชื่อรุ่นบนบอดี้และตัวเลขที่ขอบหน้าเลนส์แต่ละตัวให้ชัด ถ้ามีฝ้าหรือรอย ให้ถ่ายเพิ่มจากมุมเฉียงโดยไม่ใช้แฟลช</p>
+  <p>หากไม่ทราบจำนวนชัตเตอร์ ให้แจ้งว่าไม่ทราบ บังเลขประจำเครื่องและข้อมูลส่วนตัวก่อนส่งรูป</p>
+  <p class="sample">ขอประเมินกล้องจากเชียงราย อำเภอ … บอดี้ … เลนส์ … ระบบโฟกัส … ตำหนิ … แบตเตอรี่และที่ชาร์จ …</p>
+  <button type="button" hidden>คัดลอกข้อความไปกรอกใน LINE</button>
+  <span role="status"></span>
+  <script is:inline>
+    (() => {
+      const guide = document.currentScript.parentElement;
+      const button = guide.querySelector('button');
+      if (!navigator.clipboard?.writeText) return;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const status = guide.querySelector('[role=status]');
+        try {
+          await navigator.clipboard.writeText(guide.querySelector('.sample').textContent.trim());
+          status.textContent = 'คัดลอกแล้ว วางใน LINE แล้วเติมข้อมูลก่อนส่ง';
+        } catch {
+          status.textContent = 'คัดลอกไม่สำเร็จ กรุณาเลือกข้อความด้านบนแล้วคัดลอกเอง';
+        }
+      });
+    })();
+  </script>
+</details>
+
+<style>
+  .seller-guide {
+    --accent: #864511;
+    margin: 1rem auto;
+    max-width: 46rem;
+    background: white;
+    color: #172637;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  summary { padding: .9rem 1rem; color: var(--accent); font-weight: 700; cursor: pointer; }
+  .seller-guide p { margin: 0 1rem .85rem; color: inherit; }
+  .sample { padding: .75rem; background: #f1f5f9; border-radius: 8px; user-select: all; }
+  button { margin: 0 1rem 1rem; max-width: calc(100% - 2rem); min-height: 46px; padding: .6rem 1rem; border: 0; border-radius: 9px; color: white; background: var(--accent); font: inherit; cursor: pointer; }
+  button[hidden] { display: none; }
+  span:not(:empty) { display: block; margin: 0 1rem 1rem; }
+  :is(button, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
