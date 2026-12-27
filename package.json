@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/generate-blog-index.mjs && astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/rc62-preview.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "crawl": "node scripts/crawl-wordpress.mjs",
